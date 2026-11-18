@@ -1,0 +1,58 @@
+[
+  {
+    "id": "mnt_001",
+    "name": "Dr. Arvind Sharma",
+    "designation": "Associate Professor & Head of AI Research",
+    "department": "Department of Computer Science & Engineering",
+    "email": "arvind.sharma@college.edu",
+    "domains": ["Artificial Intelligence", "Machine Learning", "Natural Language Processing", "Deep Learning"],
+    "expertise": ["Python", "Machine Learning", "PyTorch", "Natural Language Processing", "Data Analysis", "Algorithms"],
+    "availability": "4 hrs/week (Tuesdays & Thursdays 3-5 PM)",
+    "officeLocation": "Academic Block-3, Room 412",
+    "guidanceCapacity": "2 Project Batches Available",
+    "bio": "15+ years of research in statistical NLP, computer vision applications, and deep learning model compression.",
+    "isDemonstration": true
+  },
+  {
+    "id": "mnt_002",
+    "name": "Prof. Sunita Rao",
+    "designation": "Professor & Dean (Research & Innovation)",
+    "department": "Department of Information Technology",
+    "email": "sunita.rao@college.edu",
+    "domains": ["Cloud Computing", "Distributed Systems", "DevOps & SRE", "Software Architecture"],
+    "expertise": ["Cloud Computing", "Docker", "Kubernetes", "Microservices", "Go", "AWS", "Linux"],
+    "availability": "3 hrs/week (Mondays & Wednesdays 2-3:30 PM)",
+    "officeLocation": "Innovation Hub, Room 102",
+    "guidanceCapacity": "1 Project Batch Available",
+    "bio": "Mentored 20+ capstone teams in high-availability distributed systems, container orchestration, and cloud architecture.",
+    "isDemonstration": true
+  },
+  {
+    "id": "mnt_003",
+    "name": "Dr. Rajesh Kumar",
+    "designation": "Assistant Professor (Cybersecurity & Networks)",
+    "department": "Department of Computer Science & Engineering",
+    "email": "rajesh.kumar@college.edu",
+    "domains": ["Cybersecurity", "Network Protocols", "Applied Cryptography", "IoT Security"],
+    "expertise": ["Cybersecurity", "Networking", "Linux", "Cryptography", "Penetration Testing", "IoT", "C++"],
+    "availability": "5 hrs/week (Fridays 10 AM - 3 PM)",
+    "officeLocation": "Security Lab, Block-2, Room 204",
+    "guidanceCapacity": "3 Project Batches Available",
+    "bio": "Advisor for national student CTF teams; research focus on zero-day vulnerability detection and lightweight IoT cryptography.",
+    "isDemonstration": true
+  },
+  {
+    "id": "mnt_004",
+    "name": "Er. Priya Nair",
+    "designation": "Senior Principal Architect & Visiting Industry Fellow",
+    "department": "Industry-Academia Collaboration Cell",
+    "email": "priya.nair@alumni.college.edu",
+    "domains": ["Full-Stack Web Systems", "Product Engineering", "Scalable REST/GraphQL APIs", "UI/UX Architecture"],
+    "expertise": ["React", "JavaScript", "Node.js", "SQL", "UI/UX Design", "Figma", "Git", "REST APIs"],
+    "availability": "3 hrs/week (Saturdays 10 AM - 1 PM)",
+    "officeLocation": "Virtual / Alumni Mentorship Office",
+    "guidanceCapacity": "2 Project Batches Available",
+    "bio": "Alumni with 12+ years building enterprise SaaS platforms; mentors capstone teams on production-grade code architecture.",
+    "isDemonstration": true
+  }
+]

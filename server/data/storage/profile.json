@@ -1,0 +1,26 @@
+{
+  "id": "std_001",
+  "name": "Aarav Sharma",
+  "email": "aarav.sharma@college.edu",
+  "academicYear": "3rd Year B.Tech CSE",
+  "department": "Computer Science & Engineering",
+  "cgpa": "8.72",
+  "skills": [
+    "React",
+    "JavaScript",
+    "Node.js",
+    "Python",
+    "SQL",
+    "Git"
+  ],
+  "interests": [
+    "Full-Stack Development",
+    "Applied Machine Learning",
+    "Open Source Software"
+  ],
+  "projects": "Built a campus room booking portal using React & Express; implemented an automated attendance system prototype using OpenCV and Python.",
+  "preferredRole": "Full-Stack Developer",
+  "availability": "15-20 hrs/week",
+  "bio": "Third-year CSE undergraduate passionate about building scalable web platforms and exploring applied AI systems.",
+  "updatedAt": "2026-10-11T10:27:29.578Z"
+}

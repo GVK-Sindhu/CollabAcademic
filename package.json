@@ -1,0 +1,22 @@
+{
+  "name": "ai-academic-opportunity-platform",
+  "version": "1.0.0",
+  "description": "AI-Powered Academic Opportunity Matching, Team Formation and Intelligent Collaboration Platform - B.Tech CSE Final Year Project",
+  "scripts": {
+    "install:server": "npm --prefix server install",
+    "install:client": "npm --prefix client install",
+    "install-all": "npm --prefix server install && npm --prefix client install",
+    "server": "npm --prefix server start",
+    "client": "npm --prefix client run dev",
+    "test": "node server/tests/verify.js"
+  },
+  "keywords": [
+    "academic-collaboration",
+    "opportunity-matching",
+    "team-formation",
+    "greedy-algorithm",
+    "btech-finalyear-project"
+  ],
+  "author": "B.Tech CSE Project Team",
+  "license": "MIT"
+}

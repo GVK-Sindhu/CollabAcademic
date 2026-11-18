@@ -1,0 +1,17 @@
+{
+  "name": "ai-academic-platform-server",
+  "version": "1.0.0",
+  "description": "Backend API for AI-Powered Academic Opportunity Matching, Team Formation and Intelligent Collaboration Platform",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node tests/verify.js"
+  },
+  "dependencies": {
+    "ai-academic-opportunity-platform": "file:..",
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  }
+}

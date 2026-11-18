@@ -1,0 +1,133 @@
+[
+  {
+    "id": "proj_001",
+    "title": "AI-Powered Academic Opportunity & Collaboration Platform",
+    "description": "B.Tech CSE Capstone Project developing an intelligent matching engine for student opportunities, automated greedy team formation, and unified workspace.",
+    "category": "Final Year Capstone",
+    "requiredSkills": [
+      "React",
+      "Node.js",
+      "Python",
+      "SQL",
+      "Git"
+    ],
+    "teamMembers": [
+      "Aarav Sharma",
+      "Bhavna Patel",
+      "Divya Sundaram"
+    ],
+    "tasks": [
+      {
+        "id": "task_1791714449598_750",
+        "title": "Automated Test Task",
+        "description": "Verifying task creation endpoint",
+        "assignee": "Aarav Sharma",
+        "deadline": "2026-10-31",
+        "status": "Completed",
+        "createdAt": "2026-10-11T10:27:29.598Z",
+        "updatedAt": "2026-10-12T08:25:19.079Z"
+      },
+      {
+        "id": "task_1791714358152_644",
+        "title": "Automated Test Task",
+        "description": "Verifying task creation endpoint",
+        "assignee": "Aarav Sharma",
+        "deadline": "2026-10-31",
+        "status": "Completed",
+        "createdAt": "2026-10-11T10:25:58.152Z",
+        "updatedAt": "2026-10-11T10:25:58.159Z"
+      },
+      {
+        "id": "task_1791713663167_386",
+        "title": "Automated Test Task",
+        "description": "Verifying task creation endpoint",
+        "assignee": "Aarav Sharma",
+        "deadline": "2026-10-31",
+        "status": "Completed",
+        "createdAt": "2026-10-11T10:14:23.167Z",
+        "updatedAt": "2026-10-11T10:14:23.170Z"
+      },
+      {
+        "id": "task_101",
+        "title": "Implement Baseline Skill Matching Algorithm",
+        "description": "Develop transparent mathematical formula for matching student skill profiles with academic opportunities.",
+        "assignee": "Aarav Sharma",
+        "deadline": "2026-10-15",
+        "status": "Completed",
+        "createdAt": "2026-10-01T10:00:00Z"
+      },
+      {
+        "id": "task_102",
+        "title": "Design Student Profile Management Form",
+        "description": "Create interactive profile form with multi-skill input, validation, and backend file-based JSON persistence.",
+        "assignee": "Divya Sundaram",
+        "deadline": "2026-10-18",
+        "status": "In Progress",
+        "createdAt": "2026-10-03T11:30:00Z"
+      },
+      {
+        "id": "task_103",
+        "title": "Build Greedy Skill Coverage Team Formation Engine",
+        "description": "Implement multi-candidate selection algorithm prioritizing uncovered project skills and respecting requested team size.",
+        "assignee": "Aarav Sharma",
+        "deadline": "2026-10-22",
+        "status": "In Progress",
+        "createdAt": "2026-10-05T09:15:00Z"
+      },
+      {
+        "id": "task_104",
+        "title": "Integrate Demonstration Mentor Recommendation",
+        "description": "Add ranked faculty mentor suggestions based on project domain and technical requirements.",
+        "assignee": "Bhavna Patel",
+        "deadline": "2026-10-26",
+        "status": "Todo",
+        "createdAt": "2026-10-07T14:00:00Z"
+      },
+      {
+        "id": "task_105",
+        "title": "Prepare Technical Presentation Slides & Architecture Demo",
+        "description": "Document system architecture, baseline matching formula, and compile test results.",
+        "assignee": "Aarav Sharma",
+        "deadline": "2026-10-30",
+        "status": "Todo",
+        "createdAt": "2026-10-08T16:45:00Z"
+      }
+    ]
+  },
+  {
+    "id": "proj_002",
+    "title": "Smart Campus Energy Telemetry & Load Balancer",
+    "description": "IoT and cloud-based monitoring platform to track electrical load across academic blocks and suggest solar redistribution.",
+    "category": "Inter-Departmental Innovation",
+    "requiredSkills": [
+      "IoT",
+      "Embedded Systems",
+      "Python",
+      "Cloud Computing"
+    ],
+    "teamMembers": [
+      "Gaurav Joshi",
+      "Chirag Verma"
+    ],
+    "tasks": [
+      {
+        "id": "task_201",
+        "title": "Firmware Calibration on ESP32 Microcontrollers",
+        "description": "Connect CT sensors and test MQTT packet telemetry transmission to local broker.",
+        "assignee": "Gaurav Joshi",
+        "deadline": "2026-10-16",
+        "status": "Completed",
+        "createdAt": "2026-10-02T08:00:00Z"
+      },
+      {
+        "id": "task_202",
+        "title": "Deploy Dockerized InfluxDB & Grafana Container",
+        "description": "Set up time-series persistence and configure baseline energy dashboards.",
+        "assignee": "Chirag Verma",
+        "deadline": "2026-10-25",
+        "status": "In Progress",
+        "createdAt": "2026-10-04T12:00:00Z"
+      }
+    ]
+  }
+]
