@@ -1,9 +1,0 @@
-Artificial Intelligence (AI) is the field of study that aims to create machines capable of performing tasks that normally require human intelligence. These tasks include learning, reasoning, problem solving, perception, language understanding, and decision making. AI techniques range from classic rule‑based systems to modern deep learning models that process large amounts of data.
-
-Key sub‑areas of AI include:
-- Machine Learning (ML): algorithms that improve automatically through experience.
-- Natural Language Processing (NLP): enabling computers to understand and generate human language.
-- Computer Vision: interpreting visual information from images or video.
-- Robotics: integrating perception and control for autonomous agents.
-
-Applications of AI span healthcare, finance, transportation, education, and many other domains.
