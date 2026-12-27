@@ -5,18 +5,29 @@ import {
   OpportunityIcon,
   TeamIcon,
   MentorIcon,
-  WorkspaceIcon
+  WorkspaceIcon,
+  MeetingIcon,
+  KnowledgeIcon,
+  AdminIcon
 } from './Icons';
 
-export default function Sidebar({ activePage, setActivePage }) {
+export default function Sidebar({ activePage, setActivePage, currentUser }) {
+  const role = currentUser?.role || 'student';
+
   const navItems = [
     { id: 'dashboard', label: 'Dashboard', icon: DashboardIcon },
-    { id: 'profile', label: 'Student Profile', icon: ProfileIcon },
+    { id: 'profile', label: role === 'mentor' ? 'Student Profiles' : 'Student Profile', icon: ProfileIcon },
     { id: 'opportunities', label: 'Opportunity Matching', icon: OpportunityIcon },
     { id: 'teams', label: 'Team Formation', icon: TeamIcon },
     { id: 'mentors', label: 'Mentor Matching', icon: MentorIcon },
     { id: 'workspace', label: 'Collaboration Workspace', icon: WorkspaceIcon },
+    { id: 'meetings', label: 'Meeting Intelligence', icon: MeetingIcon },
+    { id: 'knowledge', label: 'Knowledge Assistant', icon: KnowledgeIcon }
   ];
+
+  if (role === 'admin') {
+    navItems.push({ id: 'admin', label: 'Admin Console', icon: AdminIcon });
+  }
 
   return (
     <aside className="app-sidebar">

@@ -1,0 +1,43 @@
+Introduction to Machine Learning and Natural Language Processing
+
+Machine learning (ML) is a subfield of artificial intelligence that enables systems to learn from data and improve their performance on tasks without being explicitly programmed. The core idea is to build algorithms that can identify patterns in data and use those patterns to make predictions or decisions.
+
+Types of Machine Learning:
+
+1. Supervised Learning: The model is trained on labeled data, where each input has a corresponding correct output. Common algorithms include Linear Regression for continuous predictions, Logistic Regression for binary classification, Decision Trees, Random Forests, and Support Vector Machines (SVM). Deep neural networks such as Convolutional Neural Networks (CNNs) and Recurrent Neural Networks (RNNs) are also widely used in supervised settings.
+
+2. Unsupervised Learning: The model works with unlabeled data and must discover hidden structure. Clustering algorithms like K-Means and DBSCAN group similar data points together. Dimensionality reduction techniques like Principal Component Analysis (PCA) and t-SNE help visualize high-dimensional data.
+
+3. Reinforcement Learning: An agent learns by interacting with an environment and receiving reward signals. It is used in robotics, game playing (AlphaGo), and autonomous vehicle control.
+
+Natural Language Processing (NLP):
+
+NLP is a branch of AI focused on enabling computers to understand, interpret, and generate human language. Key NLP tasks include:
+
+- Text Classification: Assigning categories to text (e.g., spam detection, sentiment analysis).
+- Named Entity Recognition (NER): Identifying entities like people, organizations, and locations in text.
+- Machine Translation: Converting text from one language to another (e.g., Google Translate uses transformer-based models).
+- Question Answering: Building systems that answer questions based on a given context.
+- Text Summarization: Producing concise summaries of longer documents.
+
+Transformer Architecture:
+
+The Transformer model, introduced in the paper "Attention Is All You Need" (Vaswani et al., 2017), revolutionized NLP. It uses a self-attention mechanism that allows the model to weigh the importance of different words in a sequence relative to each other. BERT (Bidirectional Encoder Representations from Transformers) and GPT (Generative Pre-trained Transformer) are landmark transformer-based models.
+
+Retrieval-Augmented Generation (RAG):
+
+RAG is a technique that combines information retrieval with language model generation. When a user asks a question, the system first retrieves relevant documents from a knowledge base using semantic search (vector embeddings and cosine similarity), then passes those retrieved documents as context to a language model to generate a grounded answer. RAG reduces hallucination because the model answers from retrieved facts rather than relying solely on its pre-trained parametric knowledge.
+
+Key datasets in NLP research include GLUE, SuperGLUE, SQuAD (Stanford Question Answering Dataset), and CoNLL. Common evaluation metrics include BLEU score (for translation), F1 score (for QA and NER), and perplexity (for language models).
+
+Limitations:
+
+- Machine learning models require large amounts of high-quality labeled data.
+- Deep learning models are often difficult to interpret (the "black box" problem).
+- NLP models can reflect biases present in their training data.
+- Transformer models are computationally expensive and require significant GPU resources for training.
+- Out-of-distribution generalization remains a major unsolved challenge.
+
+Applications in Academia:
+
+ML and NLP are widely applied in academic research tools, including automated literature review, citation recommendation, duplicate detection in submissions, and intelligent tutoring systems.

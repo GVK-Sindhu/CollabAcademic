@@ -1,0 +1,37 @@
+[
+  {
+    "id": "std_001",
+    "name": "Aarav Sharma",
+    "email": "aarav.sharma@college.edu",
+    "role": "student",
+    "department": "Computer Science & Engineering",
+    "academicYear": "3rd Year B.Tech CSE",
+    "passwordHash": "b166d02f72b14facc783bc5e95cc0314:04f227d3fd7cb00238fa4a8688904d0f605bd0e373a557d5a49cb9fd6d5b8063c72d28b90bdf15ce1ab1ee7cd60ef490ed8b425d6d6f2dbdf2341ae2caca2854",
+    "isActive": true,
+    "isDemonstration": true,
+    "createdAt": "2026-12-27T13:33:07.412Z"
+  },
+  {
+    "id": "mnt_001",
+    "name": "Dr. Arvind Sharma",
+    "email": "arvind.sharma@college.edu",
+    "role": "mentor",
+    "department": "Department of Computer Science & Engineering",
+    "designation": "Associate Professor & Head of AI Research",
+    "passwordHash": "8f3ae7d7b4456284441638591318c019:a34ea731aa84f2f4d5f8d89e700e9236d401c9da43007d3e151b425c69cedbac9163036f48be1e581e96f93735714705ea08568e845be764e1f64d18cc8a162b",
+    "isActive": true,
+    "isDemonstration": true,
+    "createdAt": "2026-12-27T13:33:07.489Z"
+  },
+  {
+    "id": "adm_001",
+    "name": "Platform Administrator",
+    "email": "admin@college.edu",
+    "role": "admin",
+    "department": "Academic Administration",
+    "passwordHash": "fa006df0722b7e03e55a3144811465ec:4ef52b944f5ba02c137ec61bf692d7ca9a6ee92ca9f87fbc90f4a8a6873c58a3bd86b6859e40e6340f72db061c2e9715025334684655d3837d9fe4b45583cc8e",
+    "isActive": true,
+    "isDemonstration": true,
+    "createdAt": "2026-12-27T13:33:07.576Z"
+  }
+]

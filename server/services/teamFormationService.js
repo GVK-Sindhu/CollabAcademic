@@ -1,35 +1,29 @@
 /**
- * Greedy Skill-Coverage Team Recommendation Service
- * 
- * Algorithm:
- * 1. Takes project requirements (required skills, desired team size, preferred roles).
- * 2. Iteratively selects distinct candidates from the student pool who maximize
- *    the coverage of currently uncovered project skills.
- * 3. Applies secondary weighting for preferred role alignment and weekly availability.
- * 4. Strictly guarantees distinct students and respects requested team size.
- * 5. Returns selection explanations, covered skills, and remaining skill gaps.
+ * Intelligent Complementary-Skill Team Formation Service (Module 3)
+ *
+ * Optimization heuristic:
+ * 1. Iteratively selects DISTINCT candidates maximizing uncovered project skills.
+ * 2. Applies a redundancy penalty for overlapping already-covered skills when uncovered
+ *    skills still remain, promoting true skill complementarity.
+ * 3. Integrates local TF-IDF domain alignment between project description and candidate profile.
+ * 4. Factors in preferred role alignment and weekly availability.
+ * 5. Returns composite Team Score, skill coverage matrix, diversity score, and clear explanations.
  */
 
-const { normalizeSkill } = require('./matchingService');
+const { normalizeSkill, batchTfIdfSimilarity } = require('./nlpService');
 
 function getAvailabilityWeight(availabilityStr = '') {
-  const text = availabilityStr.toLowerCase();
+  const text = String(availabilityStr).toLowerCase();
   if (text.includes('20+')) return 6;
   if (text.includes('15-20')) return 4;
   if (text.includes('10-15')) return 2;
   return 1;
 }
 
-/**
- * Recommends an optimal team for a given project specification
- * @param {Object} requirements - Project requirements
- * @param {Array<string>} requirements.requiredSkills - List of required technical skills
- * @param {number} requirements.teamSize - Desired team size (e.g. 2, 3, 4)
- * @param {Array<string>|string} [requirements.preferredRoles] - Preferred student roles
- * @param {string} [requirements.minAvailability] - Optional availability threshold
- * @param {Array<Object>} candidatesPool - Available student profiles
- * @returns {Object} Recommendation result with team members and coverage details
- */
+function getAvailabilityScoreNorm(availabilityStr = '') {
+  return getAvailabilityWeight(availabilityStr) / 6;
+}
+
 function recommendTeam(requirements, candidatesPool = []) {
   if (!candidatesPool || candidatesPool.length === 0) {
     return {
@@ -39,7 +33,7 @@ function recommendTeam(requirements, candidatesPool = []) {
   }
 
   const rawSkills = Array.isArray(requirements.requiredSkills)
-    ? requirements.requiredSkills.filter(Boolean)
+    ? requirements.requiredSkills.map((s) => String(s).trim()).filter(Boolean)
     : [];
 
   if (rawSkills.length === 0) {
@@ -49,33 +43,42 @@ function recommendTeam(requirements, candidatesPool = []) {
     };
   }
 
-  const targetTeamSize = Math.max(1, Math.min(parseInt(requirements.teamSize, 10) || 3, candidatesPool.length));
+  const targetTeamSize = Math.max(
+    1,
+    Math.min(parseInt(requirements.teamSize, 10) || 3, candidatesPool.length)
+  );
 
   const preferredRoles = Array.isArray(requirements.preferredRoles)
-    ? requirements.preferredRoles.map((r) => r.toLowerCase().trim())
+    ? requirements.preferredRoles.map((r) => String(r).toLowerCase().trim()).filter(Boolean)
     : requirements.preferredRoles
-    ? [requirements.preferredRoles.toLowerCase().trim()]
+    ? [String(requirements.preferredRoles).toLowerCase().trim()]
     : [];
 
-  // Map normalized skills back to canonical representation
+  // Map normalized skills back to display names
   const skillDisplayMap = new Map();
   rawSkills.forEach((s) => {
-    skillDisplayMap.set(normalizeSkill(s), s.trim());
+    skillDisplayMap.set(normalizeSkill(s), s);
   });
 
   const allRequiredNormalized = new Set(Array.from(skillDisplayMap.keys()));
   const uncoveredSkills = new Set(allRequiredNormalized);
 
-  // Deep clone candidates to avoid mutating seed data
-  let availableCandidates = candidatesPool.map((candidate) => {
-    const studentNormalizedSkills = new Set(
-      (candidate.skills || []).map(normalizeSkill).filter(Boolean)
-    );
-    return {
-      ...candidate,
-      normalizedSkills: studentNormalizedSkills
-    };
-  });
+  // Precompute local TF-IDF domain alignment for each candidate vs project context
+  const projectText = `${requirements.title || ''} ${requirements.description || ''} ${rawSkills.join(' ')}`;
+  const candidateTexts = candidatesPool.map((c) => [
+    c.preferredRole || '',
+    c.bio || '',
+    (c.skills || []).join(' '),
+    (c.interests || []).join(' ')
+  ].join(' '));
+  const tfidfAlignments = batchTfIdfSimilarity(projectText, candidateTexts);
+
+  // Clone candidates with normalized skills and domain alignment
+  let availableCandidates = candidatesPool.map((candidate, idx) => ({
+    ...candidate,
+    normalizedSkills: new Set((candidate.skills || []).map(normalizeSkill).filter(Boolean)),
+    domainAlignment: tfidfAlignments[idx] || 0
+  }));
 
   const selectedTeam = [];
   const selectionLogs = [];
@@ -86,28 +89,32 @@ function recommendTeam(requirements, candidatesPool = []) {
     let bestCandidate = null;
     let bestCandidateIndex = -1;
     let highestScore = -Infinity;
-    let bestNewSkillsCovered = [];
+    let bestNewSkills = [];
+    let bestRedundantSkills = [];
 
     availableCandidates.forEach((candidate, index) => {
-      // 1. Calculate how many UNCOVERED skills this candidate provides
-      const newSkillsForThisRound = [];
-      uncoveredSkills.forEach((skill) => {
-        if (candidate.normalizedSkills.has(skill)) {
-          newSkillsForThisRound.push(skill);
-        }
-      });
+      const newSkills = [];
+      const alreadyCoveredOverlap = [];
 
-      // 2. Primary metric: new skill coverage (heavily weighted)
-      const primaryCoverageScore = newSkillsForThisRound.length * 100;
-
-      // 3. Secondary metric: overall skill relevance to project
-      let totalOverlapCount = 0;
       allRequiredNormalized.forEach((skill) => {
         if (candidate.normalizedSkills.has(skill)) {
-          totalOverlapCount++;
+          if (uncoveredSkills.has(skill)) {
+            newSkills.push(skill);
+          } else {
+            alreadyCoveredOverlap.push(skill);
+          }
         }
       });
-      const secondarySkillScore = totalOverlapCount * 10;
+
+      // 1. Primary metric: newly uncovered required skills
+      const primaryCoverageScore = newSkills.length * 100;
+
+      // 2. Redundancy penalty when uncovered skills remain (encourages complementarity)
+      const redundancyPenalty = uncoveredSkills.size > 0 ? alreadyCoveredOverlap.length * 18 : 0;
+
+      // 3. Individual skill relevance
+      const totalOverlapCount = newSkills.length + alreadyCoveredOverlap.length;
+      const relevanceScore = totalOverlapCount * 10;
 
       // 4. Role alignment bonus
       let roleBonus = 0;
@@ -118,53 +125,30 @@ function recommendTeam(requirements, candidatesPool = []) {
         }
       }
 
-      // 5. Project domain synergy (title / description keyword alignment)
-      const projectContext = `${requirements.title || ''} ${requirements.description || ''}`.toLowerCase();
-      let contextBonus = 0;
-      if (projectContext) {
-        (candidate.skills || []).forEach((sk) => {
-          if (sk && projectContext.includes(sk.toLowerCase())) {
-            contextBonus += 15;
-          }
-        });
-        if (candidate.preferredRole && projectContext.includes(candidate.preferredRole.toLowerCase())) {
-          contextBonus += 20;
-        }
-      }
+      // 5. TF-IDF project-domain alignment bonus
+      const domainScore = candidate.domainAlignment * 40;
 
       // 6. Availability weight
       const availScore = getAvailabilityWeight(candidate.availability);
 
-      // Composite score
-      const compositeScore = primaryCoverageScore + secondarySkillScore + roleBonus + contextBonus + availScore;
+      const compositeScore = primaryCoverageScore + relevanceScore + roleBonus + domainScore + availScore - redundancyPenalty;
 
       if (compositeScore > highestScore) {
         highestScore = compositeScore;
         bestCandidate = candidate;
         bestCandidateIndex = index;
-        bestNewSkillsCovered = newSkillsForThisRound;
+        bestNewSkills = newSkills;
+        bestRedundantSkills = alreadyCoveredOverlap;
       }
     });
 
     if (bestCandidate && bestCandidateIndex !== -1) {
-      // Remove candidate from available pool to guarantee DISTINCT members
       availableCandidates.splice(bestCandidateIndex, 1);
 
-      // Map covered skills to display names
-      const displayNewSkills = bestNewSkillsCovered.map((s) => skillDisplayMap.get(s) || s);
+      const displayNewSkills = bestNewSkills.map((s) => skillDisplayMap.get(s) || s);
+      const displayRedundant = bestRedundantSkills.map((s) => skillDisplayMap.get(s) || s);
+      bestNewSkills.forEach((s) => uncoveredSkills.delete(s));
 
-      // Update remaining uncovered skills
-      bestNewSkillsCovered.forEach((s) => uncoveredSkills.delete(s));
-
-      // Build specific selection explanation
-      let reason = '';
-      if (displayNewSkills.length > 0) {
-        reason = `Selected in Step ${iteration} for direct coverage of ${displayNewSkills.length} required skill(s): ${displayNewSkills.join(', ')}.`;
-      } else {
-        reason = `Selected in Step ${iteration} for role synergy (${bestCandidate.preferredRole}) and high availability (${bestCandidate.availability}).`;
-      }
-
-      // Calculate skills candidate brings for this specific project
       const matchingSkillsForProject = [];
       allRequiredNormalized.forEach((skill) => {
         if (bestCandidate.normalizedSkills.has(skill)) {
@@ -172,26 +156,49 @@ function recommendTeam(requirements, candidatesPool = []) {
         }
       });
 
-      const { normalizedSkills, ...cleanCandidate } = bestCandidate;
+      let reason = '';
+      if (displayNewSkills.length > 0) {
+        reason = `Step ${iteration}: Covers ${displayNewSkills.length} uncovered skill(s) — ${displayNewSkills.join(', ')}.`;
+        if (displayRedundant.length > 0) {
+          reason += ` (Also overlaps on: ${displayRedundant.join(', ')}.)`;
+        }
+      } else {
+        reason = `Step ${iteration}: Selected for complementary role (${bestCandidate.preferredRole}), ${Math.round(bestCandidate.domainAlignment * 100)}% domain alignment, and ${bestCandidate.availability} availability.`;
+      }
+
+      const { normalizedSkills, domainAlignment, ...cleanCandidate } = bestCandidate;
 
       selectedTeam.push({
         ...cleanCandidate,
         selectionStep: iteration,
         selectionReason: reason,
         matchingSkillsForProject,
-        newlyCoveredInThisStep: displayNewSkills
+        newlyCoveredInThisStep: displayNewSkills,
+        redundantSkills: displayRedundant,
+        domainAlignmentScore: Math.round(domainAlignment * 100)
       });
 
       selectionLogs.push(reason);
     }
   }
 
-  // Calculate final coverage statistics
+  // Final coverage statistics & skill matrix
   const coveredSkillsList = [];
   const remainingUncoveredList = [];
+  const skillMatrix = [];
 
   allRequiredNormalized.forEach((skill) => {
     const displayName = skillDisplayMap.get(skill) || skill;
+    const coveredBy = selectedTeam
+      .filter((m) => (m.skills || []).map(normalizeSkill).includes(skill))
+      .map((m) => m.name);
+
+    skillMatrix.push({
+      skill: displayName,
+      covered: coveredBy.length > 0,
+      coveredBy
+    });
+
     if (uncoveredSkills.has(skill)) {
       remainingUncoveredList.push(displayName);
     } else {
@@ -199,21 +206,62 @@ function recommendTeam(requirements, candidatesPool = []) {
     }
   });
 
-  const coveragePercentage = Math.round(
-    (coveredSkillsList.length / rawSkills.length) * 100
+  const coverageRatio = allRequiredNormalized.size > 0
+    ? coveredSkillsList.length / allRequiredNormalized.size
+    : 0;
+  const coveragePercentage = Math.round(coverageRatio * 100);
+
+  // Diversity score = unique skills across team / total skill instances
+  const allTeamSkills = selectedTeam.flatMap((m) => (m.skills || []).map(normalizeSkill));
+  const uniqueTeamSkills = new Set(allTeamSkills);
+  const diversityRatio = allTeamSkills.length > 0 ? uniqueTeamSkills.size / allTeamSkills.length : 0;
+  const diversityScore = Math.round(diversityRatio * 100);
+
+  // Average individual relevance & domain alignment
+  const avgRelevance = selectedTeam.length > 0
+    ? selectedTeam.reduce((sum, m) => sum + (m.matchingSkillsForProject.length / allRequiredNormalized.size), 0) / selectedTeam.length
+    : 0;
+  const avgDomain = selectedTeam.length > 0
+    ? selectedTeam.reduce((sum, m) => sum + (m.domainAlignmentScore / 100), 0) / selectedTeam.length
+    : 0;
+  const avgAvail = selectedTeam.length > 0
+    ? selectedTeam.reduce((sum, m) => sum + getAvailabilityScoreNorm(m.availability), 0) / selectedTeam.length
+    : 0;
+
+  // Composite weighted Team Score (0 - 100)
+  const teamScore = Math.min(
+    100,
+    Math.round(
+      (0.45 * coverageRatio +
+       0.20 * diversityRatio +
+       0.15 * Math.min(1, avgRelevance * 1.5) +
+       0.10 * avgDomain +
+       0.10 * avgAvail) * 100
+    )
   );
 
   return {
     success: true,
     teamSize: selectedTeam.length,
     requestedTeamSize: targetTeamSize,
-    totalRequiredSkills: rawSkills.length,
+    totalRequiredSkills: allRequiredNormalized.size,
     coveredSkills: coveredSkillsList,
     uncoveredSkills: remainingUncoveredList,
     coveragePercentage,
+    diversityScore,
+    teamScore,
+    scoreBreakdown: {
+      coverage: coveragePercentage,
+      diversity: diversityScore,
+      relevance: Math.round(Math.min(1, avgRelevance * 1.5) * 100),
+      domainAlignment: Math.round(avgDomain * 100),
+      availability: Math.round(avgAvail * 100),
+      formula: '0.45*Coverage + 0.20*Diversity + 0.15*Relevance + 0.10*Domain + 0.10*Availability'
+    },
+    skillMatrix,
     recommendedTeam: selectedTeam,
-    algorithm: 'Greedy Skill-Coverage Heuristic with Role Alignment and Availability Weighting',
-    summaryExplanation: `Formed a team of ${selectedTeam.length} distinct students covering ${coveredSkillsList.length} of ${rawSkills.length} project skills (${coveragePercentage}% coverage).`
+    algorithm: 'Greedy Complementary Skill-Coverage Optimization with Redundancy Penalty & TF-IDF Domain Alignment',
+    summaryExplanation: `Formed a team of ${selectedTeam.length} distinct student(s) achieving ${coveragePercentage}% skill coverage (${coveredSkillsList.length}/${allRequiredNormalized.size} skills), ${diversityScore}% skill diversity, and overall Team Score of ${teamScore}/100.`
   };
 }
 

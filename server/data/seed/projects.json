@@ -6,12 +6,61 @@
     "category": "Final Year Capstone",
     "requiredSkills": ["React", "Node.js", "Python", "SQL", "Git"],
     "teamMembers": ["Aarav Sharma", "Bhavna Patel", "Divya Sundaram"],
+    "memberIds": ["std_001", "std_002", "std_004"],
+    "ownerId": "std_001",
+    "ownerName": "Aarav Sharma",
+    "mentorId": "mnt_001",
+    "mentorName": "Dr. Arvind Sharma",
+    "milestones": [
+      {
+        "id": "ms_101",
+        "title": "Architecture & Requirements Freeze",
+        "description": "Finalize module specifications, REST API contract, and data schema.",
+        "dueDate": "2026-10-12",
+        "status": "Completed",
+        "createdAt": "2026-10-01T09:00:00Z"
+      },
+      {
+        "id": "ms_102",
+        "title": "Core Matching & Team Formation Engine",
+        "description": "Complete opportunity matcher, TF-IDF baseline, and greedy team formation algorithm.",
+        "dueDate": "2026-10-25",
+        "status": "In Progress",
+        "createdAt": "2026-10-05T09:00:00Z"
+      },
+      {
+        "id": "ms_103",
+        "title": "RAG Assistant & Final Evaluation",
+        "description": "Deliver document-grounded Q&A, meeting intelligence, testing report, and research paper.",
+        "dueDate": "2026-11-15",
+        "status": "Planned",
+        "createdAt": "2026-10-08T09:00:00Z"
+      }
+    ],
+    "notes": [
+      {
+        "id": "note_101",
+        "title": "Hybrid Matching Formula Specification",
+        "content": "Baseline uses local TF-IDF cosine similarity + exact/alias skill coverage + eligibility checks. When OpenAI embeddings are available, score combines 0.60 semantic + 0.40 skill coverage (weights configurable by admin).",
+        "author": "Aarav Sharma",
+        "createdAt": "2026-10-04T10:30:00Z"
+      }
+    ],
+    "activityLog": [
+      {
+        "id": "pa_101",
+        "message": "Project initialized with team members Aarav Sharma, Bhavna Patel, Divya Sundaram.",
+        "actorName": "Aarav Sharma",
+        "timestamp": "2026-10-01T10:00:00Z"
+      }
+    ],
     "tasks": [
       {
         "id": "task_101",
         "title": "Implement Baseline Skill Matching Algorithm",
         "description": "Develop transparent mathematical formula for matching student skill profiles with academic opportunities.",
         "assignee": "Aarav Sharma",
+        "priority": "High",
         "deadline": "2026-10-15",
         "status": "Completed",
         "createdAt": "2026-10-01T10:00:00Z"
@@ -21,6 +70,7 @@
         "title": "Design Student Profile Management Form",
         "description": "Create interactive profile form with multi-skill input, validation, and backend file-based JSON persistence.",
         "assignee": "Divya Sundaram",
+        "priority": "Medium",
         "deadline": "2026-10-18",
         "status": "In Progress",
         "createdAt": "2026-10-03T11:30:00Z"
@@ -30,6 +80,7 @@
         "title": "Build Greedy Skill Coverage Team Formation Engine",
         "description": "Implement multi-candidate selection algorithm prioritizing uncovered project skills and respecting requested team size.",
         "assignee": "Aarav Sharma",
+        "priority": "Critical",
         "deadline": "2026-10-22",
         "status": "In Progress",
         "createdAt": "2026-10-05T09:15:00Z"
@@ -39,6 +90,7 @@
         "title": "Integrate Demonstration Mentor Recommendation",
         "description": "Add ranked faculty mentor suggestions based on project domain and technical requirements.",
         "assignee": "Bhavna Patel",
+        "priority": "Medium",
         "deadline": "2026-10-26",
         "status": "Todo",
         "createdAt": "2026-10-07T14:00:00Z"
@@ -48,6 +100,7 @@
         "title": "Prepare Technical Presentation Slides & Architecture Demo",
         "description": "Document system architecture, baseline matching formula, and compile test results.",
         "assignee": "Aarav Sharma",
+        "priority": "Low",
         "deadline": "2026-10-30",
         "status": "Todo",
         "createdAt": "2026-10-08T16:45:00Z"
@@ -61,12 +114,37 @@
     "category": "Inter-Departmental Innovation",
     "requiredSkills": ["IoT", "Embedded Systems", "Python", "Cloud Computing"],
     "teamMembers": ["Gaurav Joshi", "Chirag Verma"],
+    "memberIds": ["std_007", "std_003"],
+    "ownerId": "std_007",
+    "ownerName": "Gaurav Joshi",
+    "mentorId": "mnt_003",
+    "mentorName": "Dr. Rajesh Kumar",
+    "milestones": [
+      {
+        "id": "ms_201",
+        "title": "Hardware Sensor Prototype",
+        "description": "Calibrate ESP32 nodes with current transformers and verify MQTT packets.",
+        "dueDate": "2026-10-20",
+        "status": "Completed",
+        "createdAt": "2026-10-02T08:00:00Z"
+      }
+    ],
+    "notes": [],
+    "activityLog": [
+      {
+        "id": "pa_201",
+        "message": "Project initialized by Gaurav Joshi and Chirag Verma.",
+        "actorName": "Gaurav Joshi",
+        "timestamp": "2026-10-02T08:00:00Z"
+      }
+    ],
     "tasks": [
       {
         "id": "task_201",
         "title": "Firmware Calibration on ESP32 Microcontrollers",
         "description": "Connect CT sensors and test MQTT packet telemetry transmission to local broker.",
         "assignee": "Gaurav Joshi",
+        "priority": "High",
         "deadline": "2026-10-16",
         "status": "Completed",
         "createdAt": "2026-10-02T08:00:00Z"
@@ -76,6 +154,7 @@
         "title": "Deploy Dockerized InfluxDB & Grafana Container",
         "description": "Set up time-series persistence and configure baseline energy dashboards.",
         "assignee": "Chirag Verma",
+        "priority": "Medium",
         "deadline": "2026-10-25",
         "status": "In Progress",
         "createdAt": "2026-10-04T12:00:00Z"

@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Environment secrets — NEVER commit
+.env
+server/.jwt_secret
+
+# Uploaded documents (runtime only)
+uploads/
+server/uploads/
+
+# Runtime vector storage (regenerated from uploads)
+data/storage/vectors.json
+data/storage/knowledge_docs.json
+server/data/storage/vectors.json
+server/data/storage/knowledge_docs.json
+
+# Build artifacts
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db

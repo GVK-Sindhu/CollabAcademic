@@ -1,0 +1,169 @@
+{
+  "generatedAt": "2026-12-27T13:33:09.099Z",
+  "environment": {
+    "nodeVersion": "v22.18.0",
+    "platform": "win32"
+  },
+  "dataset": {
+    "students": 10,
+    "opportunities": 16,
+    "mentors": 4
+  },
+  "opportunityMatching": {
+    "totalBatchLatencyMs": 57.09,
+    "avgTop1SkillMatchPct": 82.5,
+    "details": [
+      {
+        "student": "Aarav Sharma",
+        "topMatch": "Full-Stack Production Systems Bootcamp",
+        "topScore": 100,
+        "avgTop3": 100
+      },
+      {
+        "student": "Bhavna Patel",
+        "topMatch": "Open Source AI Fellowship (EleutherAI / HuggingFace)",
+        "topScore": 100,
+        "avgTop3": 92
+      },
+      {
+        "student": "Chirag Verma",
+        "topMatch": "Cloud Native & Kubernetes Hands-on Workshop",
+        "topScore": 100,
+        "avgTop3": 58
+      },
+      {
+        "student": "Divya Sundaram",
+        "topMatch": "HackMIT Student Hackathon 2026",
+        "topScore": 75,
+        "avgTop3": 58
+      },
+      {
+        "student": "Eshan Mukherjee",
+        "topMatch": "Women Techmakers & Academic Excellence Scholarship",
+        "topScore": 50,
+        "avgTop3": 33
+      },
+      {
+        "student": "Fatima Zahra",
+        "topMatch": "ACM-ICPC Asia Regional Contest 2026",
+        "topScore": 100,
+        "avgTop3": 67
+      },
+      {
+        "student": "Gaurav Joshi",
+        "topMatch": "IEEE Student Humanitarian Technology Project Grant",
+        "topScore": 50,
+        "avgTop3": 33
+      },
+      {
+        "student": "Harini Krishnan",
+        "topMatch": "National Cyber Security CTF Challenge",
+        "topScore": 100,
+        "avgTop3": 67
+      },
+      {
+        "student": "Ishaan Roy",
+        "topMatch": "Flutter Mobile Accessibility Design Sprint",
+        "topScore": 75,
+        "avgTop3": 42
+      },
+      {
+        "student": "Jaspreet Kaur",
+        "topMatch": "Smart Campus Analytics Capstone Collaboration",
+        "topScore": 75,
+        "avgTop3": 58
+      }
+    ]
+  },
+  "teamFormation": {
+    "totalBatchLatencyMs": 10.83,
+    "avgOptimizedCoveragePct": 100,
+    "avgNaiveBaselineCoveragePct": 43.1,
+    "coverageGainPctPoints": 56.9,
+    "scenarios": [
+      {
+        "scenario": "Full-Stack Web",
+        "teamSize": 3,
+        "requiredCount": 4,
+        "optimizedCoveragePct": 100,
+        "naiveBaselineCoveragePct": 75,
+        "diversityScore": 79,
+        "teamScore": 82
+      },
+      {
+        "scenario": "AI/ML Research",
+        "teamSize": 2,
+        "requiredCount": 4,
+        "optimizedCoveragePct": 100,
+        "naiveBaselineCoveragePct": 100,
+        "diversityScore": 83,
+        "teamScore": 86
+      },
+      {
+        "scenario": "Cloud Native Platform",
+        "teamSize": 2,
+        "requiredCount": 5,
+        "optimizedCoveragePct": 100,
+        "naiveBaselineCoveragePct": 0,
+        "diversityScore": 92,
+        "teamScore": 84
+      },
+      {
+        "scenario": "Cybersecurity Suite",
+        "teamSize": 2,
+        "requiredCount": 5,
+        "optimizedCoveragePct": 100,
+        "naiveBaselineCoveragePct": 20,
+        "diversityScore": 92,
+        "teamScore": 87
+      },
+      {
+        "scenario": "IoT Smart Campus",
+        "teamSize": 2,
+        "requiredCount": 5,
+        "optimizedCoveragePct": 100,
+        "naiveBaselineCoveragePct": 0,
+        "diversityScore": 100,
+        "teamScore": 83
+      },
+      {
+        "scenario": "Mobile FinTech",
+        "teamSize": 2,
+        "requiredCount": 5,
+        "optimizedCoveragePct": 100,
+        "naiveBaselineCoveragePct": 0,
+        "diversityScore": 92,
+        "teamScore": 84
+      },
+      {
+        "scenario": "Enterprise Data Pipeline",
+        "teamSize": 3,
+        "requiredCount": 6,
+        "optimizedCoveragePct": 100,
+        "naiveBaselineCoveragePct": 50,
+        "diversityScore": 80,
+        "teamScore": 82
+      },
+      {
+        "scenario": "AI + Full-Stack Capstone",
+        "teamSize": 3,
+        "requiredCount": 6,
+        "optimizedCoveragePct": 100,
+        "naiveBaselineCoveragePct": 100,
+        "diversityScore": 84,
+        "teamScore": 78
+      }
+    ]
+  },
+  "mentorMatching": {
+    "totalBatchLatencyMs": 3.93,
+    "top1AccuracyPct": 100,
+    "hits": "4/4"
+  },
+  "ragLocalPipeline": {
+    "sampleChunksGenerated": 3,
+    "chunkingLatencyMs": 0.53,
+    "keywordRetrievalLatencyMs": 4.64,
+    "retrievedCount": 2
+  }
+}

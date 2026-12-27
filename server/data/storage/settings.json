@@ -1,0 +1,10 @@
+{
+  "platformName": "CollabAcademic",
+  "academicSession": "2026",
+  "hybridSemanticWeight": 0.6,
+  "hybridSkillWeight": 0.4,
+  "maxUploadSizeMb": 10,
+  "allowSelfRegistration": true,
+  "maintenanceMode": false,
+  "updatedAt": "2026-12-27T13:33:07.290Z"
+}

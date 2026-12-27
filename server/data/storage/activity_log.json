@@ -1,0 +1,101 @@
+[
+  {
+    "id": "act_1798379144477_367",
+    "action": "USER_LOGIN",
+    "details": "Signed in as student",
+    "actorId": "std_001",
+    "actorName": "Aarav Sharma",
+    "actorRole": "student",
+    "timestamp": "2026-12-27T13:45:44.477Z"
+  },
+  {
+    "id": "act_1798378877647_250",
+    "action": "USER_LOGIN",
+    "details": "Signed in as student",
+    "actorId": "std_001",
+    "actorName": "Aarav Sharma",
+    "actorRole": "student",
+    "timestamp": "2026-12-27T13:41:17.647Z"
+  },
+  {
+    "id": "act_1798378433080_64",
+    "action": "USER_LOGIN",
+    "details": "Signed in as admin",
+    "actorId": "adm_001",
+    "actorName": "Platform Administrator",
+    "actorRole": "admin",
+    "timestamp": "2026-12-27T13:33:53.080Z"
+  },
+  {
+    "id": "act_1798378432957_112",
+    "action": "USER_LOGIN",
+    "details": "Signed in as student",
+    "actorId": "std_001",
+    "actorName": "Aarav Sharma",
+    "actorRole": "student",
+    "timestamp": "2026-12-27T13:33:52.957Z"
+  },
+  {
+    "id": "act_1798378419447_701",
+    "action": "DOC_DELETED",
+    "details": "Deleted \"sample_doc.txt\"",
+    "actorId": "std_001",
+    "actorName": "Aarav Sharma",
+    "actorRole": "student",
+    "timestamp": "2026-12-27T13:33:39.447Z"
+  },
+  {
+    "id": "act_1798378419418_863",
+    "action": "DOC_UPLOADED",
+    "details": "Uploaded \"sample_doc.txt\" (indexed_keyword)",
+    "actorId": "std_001",
+    "actorName": "Aarav Sharma",
+    "actorRole": "student",
+    "timestamp": "2026-12-27T13:33:39.418Z"
+  },
+  {
+    "id": "act_1798378417075_816",
+    "action": "MEETING_ANALYZED",
+    "details": "Analyzed \"Smoke Test Sync\" (local-nlp)",
+    "actorId": "std_001",
+    "actorName": "Aarav Sharma",
+    "actorRole": "student",
+    "timestamp": "2026-12-27T13:33:37.075Z"
+  },
+  {
+    "id": "act_1798378413510_246",
+    "action": "USER_LOGIN",
+    "details": "Signed in as mentor",
+    "actorId": "mnt_001",
+    "actorName": "Dr. Arvind Sharma",
+    "actorRole": "mentor",
+    "timestamp": "2026-12-27T13:33:33.510Z"
+  },
+  {
+    "id": "act_1798378413356_978",
+    "action": "USER_LOGIN",
+    "details": "Signed in as student",
+    "actorId": "std_001",
+    "actorName": "Aarav Sharma",
+    "actorRole": "student",
+    "timestamp": "2026-12-27T13:33:33.356Z"
+  },
+  {
+    "id": "act_1798378388652_514",
+    "action": "USER_LOGIN",
+    "details": "Signed in as admin",
+    "actorId": "adm_001",
+    "actorName": "Platform Administrator",
+    "actorRole": "admin",
+    "timestamp": "2026-12-27T13:33:08.652Z"
+  },
+  {
+    "id": "act_1798378388419_861",
+    "action": "USER_LOGIN",
+    "details": "Signed in as student",
+    "actorId": "std_001",
+    "actorName": "Aarav Sharma",
+    "actorRole": "student",
+    "timestamp": "2026-12-27T13:33:08.420Z"
+  }
+]
